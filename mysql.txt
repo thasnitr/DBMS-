@@ -1,0 +1,191 @@
+mca@MCA13:~$ sudo mysql -u root
+[sudo] password for mca: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 10
+Server version: 8.0.45-0ubuntu0.24.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use mca;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> select * from student;
++---------+-------+------+--------+
+| roll_no | name  | age  | gender |
++---------+-------+------+--------+
+|       1 | Theja |   21 | female |
+|       2 | Arya  |   21 | female |
+|       3 | Anjel |   25 | female |
++---------+-------+------+--------+
+3 rows in set (0.00 sec)
+
+mysql> insert into student values(4,'Rojina',22,'female');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> commit;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> select * from student;
++---------+--------+------+--------+
+| roll_no | name   | age  | gender |
++---------+--------+------+--------+
+|       1 | Theja  |   21 | female |
+|       2 | Arya   |   21 | female |
+|       3 | Anjel  |   25 | female |
+|       4 | Rojina |   22 | female |
++---------+--------+------+--------+
+4 rows in set (0.00 sec)
+
+mysql> 
+
+mysql> select * from student;
++---------+--------+------+--------+
+| roll_no | name   | age  | gender |
++---------+--------+------+--------+
+|       1 | Theja  |   21 | female |
+|       2 | Arya   |   21 | female |
+|       3 | Anjel  |   25 | female |
+|       4 | Rojina |   22 | female |
+|       5 | sneha  |   22 | female |
+|       6 | Aneesa |   21 | female |
+|       7 | Shanu  |   22 | male   |
++---------+--------+------+--------+
+7 rows in set (0.01 sec)
+
+mysql> use invoice;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> CREATE USER 'USER@localhost' IDENTIFIED BY 'mypass1';
+Query OK, 0 rows affected (0.05 sec)
+
+mysql> GRANT INSERT,SELECT ON Customer TO 'USER1@localhost';
+ERROR 1146 (42S02): Table 'invoice.Customer' doesn't exist
+mysql> show tables;
++-------------------+
+| Tables_in_invoice |
++-------------------+
+| customer          |
+| invoice_item      |
+| invoice_master    |
+| product           |
++-------------------+
+4 rows in set (0.00 sec)
+
+mysql> GRANT INSERT,SELECT ON customer TO 'USER1@localhost';
+ERROR 1410 (42000): You are not allowed to create a user with GRANT
+mysql> CREATE USER 'USER'@'localhost' IDENTIFIED BY 'mypass1';
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> GRANT INSERT,SELECT ON customer TO 'USER1'@'localhost';
+ERROR 1410 (42000): You are not allowed to create a user with GRANT
+mysql> GRANT INSERT,SELECT ON customer TO 'USER'@'localhost';
+Query OK, 0 rows affected (0.02 sec)
+
+mysql> GRANT DELETE,UPDATE ON invoice.*TO* 'USER'@'localhost';
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '* 'USER'@'localhost'' at line 1
+mysql> GRANT DELETE,UPDATE ON invoice.*TO 'USER'@'localhost';
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> GRANT DELETE,UPDATE ON invoice.*TO 'USER2'@'localhost';
+ERROR 1410 (42000): You are not allowed to create a user with GRANT
+mysql> SHOW GRANTS FOR 'USER'@'localhost';
++--------------------------------------------------------------------+
+| Grants for USER@localhost                                          |
++--------------------------------------------------------------------+
+| GRANT USAGE ON *.* TO `USER`@`localhost`                           |
+| GRANT UPDATE, DELETE ON `invoice`.* TO `USER`@`localhost`          |
+| GRANT SELECT, INSERT ON `invoice`.`customer` TO `USER`@`localhost` |
++--------------------------------------------------------------------+
+3 rows in set (0.00 sec)
+
+mysql> select * from customer;
++----+---------+-----------+------------+-----------+
+| id | name    | address   | city       | ph_no     |
++----+---------+-----------+------------+-----------+
+| 50 | Sneha   | Wayanad   | Pulppalli  | 458963217 |
+| 55 | Prathik | Ernakulam | Kochi      | 456798456 |
+| 60 | Sabina  | Idukki    | cheruthoni | 458963249 |
++----+---------+-----------+------------+-----------+
+3 rows in set (0.01 sec)
+
+mysql> select pname,price from Product;
+ERROR 1146 (42S02): Table 'invoice.Product' doesn't exist
+mysql> select pname,price from product;
++-----------+-------+
+| pname     | price |
++-----------+-------+
+| Soap      |    51 |
+| Shampoo   |   102 |
+| Body wash |   153 |
++-----------+-------+
+3 rows in set (0.01 sec)
+
+mysql> select distinct inv_id from invoice_item;
++--------+
+| inv_id |
++--------+
+|     30 |
+|     35 |
+|     40 |
++--------+
+3 rows in set (0.01 sec)
+
+mysql> select * from product where price between 50 and 150;
++-----+---------+-------+
+| pid | pname   | price |
++-----+---------+-------+
+|   1 | Soap    |    51 |
+|   2 | Shampoo |   102 |
++-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql> select * from customer where city="kochi" or city="ernakulam;
+    "> select * from customer where city="kochi" or city="ernakulam";
+    "> ^C
+mysql> select * from customer where city="kochi";
++----+---------+-----------+-------+-----------+
+| id | name    | address   | city  | ph_no     |
++----+---------+-----------+-------+-----------+
+| 55 | Prathik | Ernakulam | Kochi | 456798456 |
++----+---------+-----------+-------+-----------+
+1 row in set (0.00 sec)
+
+mysql> select * from invoice_master;
++--------+---------+------------+
+| inv_id | cust_id | inv_date   |
++--------+---------+------------+
+|     30 |      55 | 2026-02-26 |
+|     35 |      50 | 2026-02-24 |
+|     40 |      60 | 2026-02-20 |
++--------+---------+------------+
+3 rows in set (0.01 sec)
+
+mysql> select * from invoice_master where inv_date between '2026-02-23' and '2026-02-28';
++--------+---------+------------+
+| inv_id | cust_id | inv_date   |
++--------+---------+------------+
+|     30 |      55 | 2026-02-26 |
+|     35 |      50 | 2026-02-24 |
++--------+---------+------------+
+2 rows in set (0.00 sec)
+
+mysql> select * from customer where city!='Kochi';
++----+--------+---------+------------+-----------+
+| id | name   | address | city       | ph_no     |
++----+--------+---------+------------+-----------+
+| 50 | Sneha  | Wayanad | Pulppalli  | 458963217 |
+| 60 | Sabina | Idukki  | cheruthoni | 458963249 |
++----+--------+---------+------------+-----------+
+2 rows in set (0.00 sec)
+
+

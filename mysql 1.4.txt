@@ -1,0 +1,123 @@
+mca@MCA13:~$ sudo mysql -u root
+[sudo] password for mca: 
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 8
+Server version: 8.0.45-0ubuntu0.24.04.1 (Ubuntu)
+
+Copyright (c) 2000, 2026, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use mca;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> desc customer;
+ERROR 1146 (42S02): Table 'mca.customer' doesn't exist
+mysql> use invoice;
+Reading table information for completion of table and column names
+You can turn off this feature to get a quicker startup with -A
+
+Database changed
+mysql> desc customer;
++---------+--------------+------+-----+---------+-------+
+| Field   | Type         | Null | Key | Default | Extra |
++---------+--------------+------+-----+---------+-------+
+| id      | int          | NO   | PRI | NULL    |       |
+| name    | varchar(30)  | NO   |     | NULL    |       |
+| address | varchar(100) | NO   |     | NULL    |       |
+| city    | varchar(40)  | YES  |     | NULL    |       |
+| ph_no   | int          | NO   |     | NULL    |       |
++---------+--------------+------+-----+---------+-------+
+5 rows in set (0.01 sec)
+
+mysql> select * from customer where ph_no is null;
+Empty set (0.00 sec)
+
+mysql> select * from customer order by name desc;
++----+---------+-----------+------------+-----------+
+| id | name    | address   | city       | ph_no     |
++----+---------+-----------+------------+-----------+
+| 50 | Sneha   | Wayanad   | Pulppalli  | 458963217 |
+| 60 | Sabina  | Idukki    | cheruthoni | 458963249 |
+| 55 | Prathik | Ernakulam | Kochi      | 456798456 |
++----+---------+-----------+------------+-----------+
+3 rows in set (0.01 sec)
+
+mysql> select * from customer order by city asc,name desc;
++----+---------+-----------+------------+-----------+
+| id | name    | address   | city       | ph_no     |
++----+---------+-----------+------------+-----------+
+| 60 | Sabina  | Idukki    | cheruthoni | 458963249 |
+| 55 | Prathik | Ernakulam | Kochi      | 456798456 |
+| 50 | Sneha   | Wayanad   | Pulppalli  | 458963217 |
++----+---------+-----------+------------+-----------+
+3 rows in set (0.00 sec)
+
+mysql> select name from customer where name like 's%';
++--------+
+| name   |
++--------+
+| Sneha  |
+| Sabina |
++--------+
+2 rows in set (0.00 sec)
+
+mysql> select name from customer where name like '%s%' or '%%h';
++--------+
+| name   |
++--------+
+| Sneha  |
+| Sabina |
++--------+
+2 rows in set, 1 warning (0.00 sec)
+
+mysql> select name from customer where name like '%s%' or '%h%';
++--------+
+| name   |
++--------+
+| Sneha  |
+| Sabina |
++--------+
+2 rows in set, 1 warning (0.00 sec)
+
+mysql> select name from customer where name like '___%';
++---------+
+| name    |
++---------+
+| Sneha   |
+| Prathik |
+| Sabina  |
++---------+
+3 rows in set (0.00 sec)
+
+mysql> select name from customer where name like '_r%';
++---------+
+| name    |
++---------+
+| Prathik |
++---------+
+1 row in set (0.00 sec)
+
+mysql> select name from customer where name like 's___%';
++--------+
+| name   |
++--------+
+| Sneha  |
+| Sabina |
++--------+
+2 rows in set (0.00 sec)
+
+mysql> select name from customer where name like 's_____%';
++--------+
+| name   |
++--------+
+| Sabina |
++--------+
+1 row in set (0.00 sec)
+
